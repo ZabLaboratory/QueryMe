@@ -1,6 +1,6 @@
 # QueryMe — gouvernance et spec ouverte
 
-> **Statut — Dernière vérification : 2026-12-08 (lecture seule GitHub, aucune écriture).**
+> **Statut — Dernière vérification : 2026-12-08.**
 > Version 0.2.3. 5 issues spec/gouvernance ouvertes, toutes du 2026-08-15.
 > Librairie publique consommée par 7 services : tout défaut ici se propage partout.
 
