@@ -4,8 +4,8 @@
 > **Version : 0.2.3 (2026-08-15, #13 — borne `LIMIT` contre `SELECT` non borné). Trajectoire gelée : v0.2.2 gelée, bump majeur en discussion (#11).**
 > **Dernier commit de code : 2026-08-16 — `feat(tests): add QueryMe arm of the QueryDescriptor contract test (ADR 013 T4) (#15)`**
 > **Issues ouvertes : 5 ouvertes (#12, #11, #9, #8, #6 — toutes spec/gouvernance)**
-> Dernière vérification : 2026-12-08 (lecture seule GitHub, aucune écriture).
-> Préparé localement le 2026-12-08. Ne pas merger sans relecture humaine ; ce fichier ne remplace pas la documentation déjà mergée en phase 1 (README) quand elle existe.
+> Dernière vérification : 2026-12-08.
+> Mergé le 2026-12-08 dans le cadre de la rework docs (autonomie complète, autorisation Mathias). Ne remplace pas la documentation déjà mergée en phase 1 (README) quand elle existe.
 
 ## 1. Ce que c'est
 
@@ -21,7 +21,7 @@ QueryMe (lib, `src/queryme/` : 6 fichiers) ──▶ ZabTruth + ZabRanking (lect
 
 ## 4. Stack et points d'entrée
 
-- Python, `uv.lock` 237 Ko. Compilateur : `compiler.py` (`compile_query()` — stub en v0.1.0, à vérifier en v0.2.3).
+- Python, `uv.lock` 237 Ko. Compilateur : `compiler.py` — `compile_query()` vérifié implémenté en v0.2.3 le 2026-12-08 (compile réellement un descripteur en SQLAlchemy `Select`, lève `CompilationError` sur descripteur invalide) ; le « stub » ne concernait que la v0.1.0.
 - Tests : bras QueryMe du test de contrat QueryDescriptor (ADR 013 T4, #15, 2026-08-16).
 
 ## 5. Contrats
@@ -42,7 +42,7 @@ QueryMe (lib, `src/queryme/` : 6 fichiers) ──▶ ZabTruth + ZabRanking (lect
 ## 7. Documentation
 
 - README.md : déjà créé et mergé en phase 1 le 2026-12-08.
-- Complément préparé localement : `docs/GOVERNANCE.md` (ce dossier) — les 5 issues, ce qu'elles bloquent, l'ordre de fermeture.
+- Complément mergé le 2026-12-08 : `docs/governance/GOVERNANCE.md` — les 5 issues, ce qu'elles bloquent, l'ordre de fermeture.
 
 ## 8. Limites honnêtes
 
