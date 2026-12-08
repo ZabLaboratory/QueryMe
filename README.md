@@ -70,3 +70,5 @@ this is trust debt:
 
 - `ADR 001` (+ Amendment 1, merged 2026-08-15) — the governing ADR.
 - `docs/` — contracts and ADR 013 (QueryDescriptor contract test).
+- [`docs/`](docs/README.md) — index de toute la documentation (architecture, gouvernance, contrats, ADR).
+- [`docs/governance/GOVERNANCE.md`](docs/governance/GOVERNANCE.md) — issues #9, #12, #11, #8, #6 (invariants I1–I9, clearances, trajectoire de version).
