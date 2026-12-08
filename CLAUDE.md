@@ -61,7 +61,7 @@ QueryMe/
 │   ├── descriptor.py      # QueryDescriptor + WhereClause + JoinClause + OrderClause
 │   ├── schema.py          # SchemaDescriptor + TableDef + ColumnDef + RelationDef
 │   ├── validator.py       # validate_against_schema()
-│   └── compiler.py        # compile_query()  (stub in v0.1.0)
+│   └── compiler.py        # compile_query()  (implemented since v0.2.0; verified 2026-12-08)
 ├── tests/
 │   ├── __init__.py
 │   ├── test_descriptor.py
@@ -80,8 +80,11 @@ Semver. Each consumer service pins a specific tag in its
 ```toml
 [project]
 dependencies = [
-  "queryme @ git+https://github.com/ZabLaboratory/QueryMe.git@v0.1.0",
+  "queryme @ git+https://github.com/ZabLaboratory/QueryMe.git@v0.2.3",
 ]
+
+Current version is v0.2.3 (2026-08-15, #13 — bounded `LIMIT`); Blue pins
+v0.2.2 (see QueryMe #11 on the version trajectory).
 ```
 
 For local dev, services can override via `[tool.uv.sources]` to a
@@ -96,9 +99,16 @@ path dep — never commit that override.
   `_schema` endpoint returns.
 - `validate_against_schema()` — checks tables / columns / operators
   against the schema whitelist, returns a list of structured issues.
-- `compile_query()` — **stub** raising `NotImplementedError`.
-  Real compilation is the next milestone (v0.2.0).
+- `compile_query()` — implemented since v0.2.0 (verified 2026-12-08 in
+  v0.2.3: builds a real SQLAlchemy `Select`, raises `CompilationError`
+  on invalid descriptors; the « stub » only ever described v0.1.0).
 - No `_mutate` types yet — read-only descriptor only.
+
+> **Update 2026-12-08 (v0.2.3) :** the v0.1.0 scope above is historical.
+> Since then: `compile_query()` implemented, bounded `LIMIT` (#13),
+> QueryDescriptor contract-test arm (ADR 013 T4, #15). The 5 open
+> spec/governance issues (#9, #12, #11, #8, #6) are tracked in
+> `docs/governance/GOVERNANCE.md`.
 
 ## Out of scope
 
