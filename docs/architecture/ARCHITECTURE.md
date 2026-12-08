@@ -21,7 +21,7 @@ QueryMe (lib, `src/queryme/` : 6 fichiers) ──▶ ZabTruth + ZabRanking (lect
 
 ## 4. Stack et points d'entrée
 
-- Python, `uv.lock` 237 Ko. Compilateur : `compiler.py` (`compile_query()` — stub en v0.1.0, à vérifier en v0.2.3).
+- Python, `uv.lock` 237 Ko. Compilateur : `compiler.py` — `compile_query()` vérifié implémenté en v0.2.3 le 2026-12-08 (compile réellement un descripteur en SQLAlchemy `Select`, lève `CompilationError` sur descripteur invalide) ; le « stub » ne concernait que la v0.1.0.
 - Tests : bras QueryMe du test de contrat QueryDescriptor (ADR 013 T4, #15, 2026-08-16).
 
 ## 5. Contrats
